@@ -1,5 +1,5 @@
 # Lab 01: HTTP Session Anatomy (CTFA, LumenCart)
-Source lab: [CTFA - Intro Pentest, Lab 2](https://ctfa.io/paths/ctfa-intro-pentest/lab/2)
+Source lab: [Source lab](https://ctfa.io/paths/ctfa-intro-pentest/lab/2)
 > Lab exercise on a fictional application, written in audit-finding format for practice. Not a real engagement. Self-study.
 
 ## Finding: Unsigned session cookie allows identity tampering
