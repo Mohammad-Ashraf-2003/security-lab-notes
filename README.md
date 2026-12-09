@@ -19,4 +19,4 @@ Interests: IT audit, GRC, access control, ISO/IEC 27001.
 Each note includes: Criteria, Condition, Evidence, Root cause, Risk, Recommendation, and what I learned.
 
 ## Platforms
-CTFA
+CTFA:https://ctfa.io/
