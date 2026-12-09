@@ -4,9 +4,9 @@ Source lab: [CTFA - Intro Pentest, Lab 2](https://ctfa.io/paths/ctfa-intro-pente
 
 ## Finding: Unsigned session cookie allows identity tampering
 
-**Area:** Identity & Access Management
-**Rating:** High
-**Rating rationale:** Likelihood is high (any logged-in user can modify the cookie without special tools). Impact is high (access to staff functions).
+- Area: Identity & Access Management
+- Rating: High
+- Rating rationale: Likelihood is high (any logged-in user can modify the cookie without special tools). Impact is high (access to staff functions).
 
 ## Criteria (expected control)
 Session tokens should be unpredictable or integrity-protected, and the server should enforce role-based authorization on every request.
