@@ -13,7 +13,7 @@ Interests: IT audit, GRC, access control, ISO/IEC 27001.
 
 | # | Lab | Topic | References |
 |---|-----|-------|------------|
-| 02 | [HTTP Session Anatomy](labs/02-http-session-anatomy.md) | Session integrity, access control | OWASP A01, A07; ISO 27001 A.5.15, A.8.5 |
+| 01 | [HTTP Session Anatomy](labs/01-http-session-anatomy.md) | Session integrity, access control | OWASP A01, A07; ISO 27001 A.5.15, A.8.5 |
 
 ## Format
 Each note includes: Criteria, Condition, Evidence, Root cause, Risk, Recommendation, and what I learned.
