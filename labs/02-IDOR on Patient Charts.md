@@ -1,5 +1,5 @@
 # Lab 02: IDOR on Patient Charts (CTFA, CareLink Health)
-
+Lab 02: 
 Source lab: [CTFA - Intro to Pentesting, Lab 7](https://ctfa.io/paths/ctfa-intro-pentest/lab/7)
 
 > Lab exercise on a fictional application, written in audit-finding format for practice. Not a real engagement. Self-study.
