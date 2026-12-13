@@ -1,0 +1,81 @@
+Lab 02: IDOR on Patient Charts (CTFA, CareLink Health)
+
+Source lab: CTFA – Intro to Pentesting (https://ctfa.io/paths/ctfa-intro-pentest/lab/7)
+
+
+Finding: Missing Object-Level Authorization Allows Unauthorized Access to Patient Records
+
+Area: Access Control / API Security
+
+Rating rationale: The likelihood is high because any authenticated patient could potentially access another patient's records by changing the chart identifier in the API request. The impact is high due to unauthorized exposure of sensitive healthcare information.
+
+Criteria (expected control)
+
+Applications must enforce object-level authorization on every API request. Authenticated users should only be able to access patient records associated with their accounts.
+
+References:
+
+OWASP Top 10 A01:2021 – Broken Access Control.
+OWASP API Security Top 10 – API1:2023 Broken Object Level Authorization.
+CWE-639 – Authorization Bypass Through User-Controlled Key.
+Condition (what was found)
+
+The CareLink patient portal used sequential chart identifiers in its API endpoints.
+
+The application correctly restricted access to unauthorized charts through the HTML interface. However, the API endpoint responsible for retrieving patient statements did not enforce account ownership checks.
+
+As a result, an authenticated user could access another patient's records by manipulating the chart identifier in the API request.
+
+Evidence
+Successfully authenticated using the provided test patient account.
+Identified the API endpoint responsible for retrieving patient statements.
+Confirmed that the API returned the authenticated user's own records.
+Source code review revealed that the API checked authentication but did not verify account ownership.
+Confirmed that unauthorized HTML chart access returned HTTP 403.
+Confirmed that administrative API access returned HTTP 403.
+Successfully verified the IDOR vulnerability in the isolated lab environment.
+CTFA flag accepted and lab completed successfully.
+
+Affected endpoint:
+
+GET /api/accounts/{id}/statements
+
+Root cause
+
+The API verified the user's authentication status but failed to validate whether the requested account belonged to the authenticated user.
+
+Unlike the HTML account route, which enforced ownership validation, the API statements route retrieved records using the user-controlled account identifier without checking ownership.
+
+This resulted in inconsistent authorization enforcement across application endpoints.
+
+Risk
+
+An authenticated patient could potentially access another patient's sensitive medical information.
+
+Potential impacts include:
+
+Unauthorized disclosure of medical records.
+Exposure of confidential laboratory results.
+Violation of patient privacy.
+Regulatory and compliance risks.
+Loss of trust in the healthcare application.
+Recommendation
+Implement server-side object-level authorization checks on every API endpoint.
+Verify account ownership before returning patient records.
+Apply consistent authorization policies across HTML routes and API endpoints.
+Implement deny-by-default access control.
+Add automated tests for horizontal privilege escalation and IDOR vulnerabilities.
+Avoid relying on sequential or unpredictable identifiers as an authorization mechanism.
+Management response
+
+N/A (Lab exercise).
+
+What I learned
+Authentication and authorization are two different security concepts.
+IDOR vulnerabilities can exist even when login mechanisms work correctly.
+API endpoints must enforce the same authorization rules as frontend routes.
+Hiding records in the user interface does not provide security.
+Source code review and HTTP response analysis are useful techniques for identifying broken access control.
+Object ownership must always be validated server-side.
+
+Disclaimer: This report documents a fictional, authorized cybersecurity training exercise. No real patient data or production systems were involved.
