@@ -46,13 +46,13 @@ Credentials, flag, patient names and exact requests are intentionally omitted.
 
 ## 5. Audit finding
 
-**Finding: Missing object-level authorization allows access to other patients' records**
+-**Finding: Missing object-level authorization allows access to other patients' records**
 
 - **Area:** Access Control / API Security
 - **Rating:** High (Likelihood 5 × Impact 5 = 25)
 - **Affected endpoint:** `GET /api/accounts/{id}/statements`
 
-**Criteria**
+-**Criteria**
 The application should enforce object-level authorization on every request, so authenticated users can only access records that belong to their own account.
 
 References:
@@ -62,16 +62,16 @@ References:
 - OWASP API Security Top 10 – API1:2023 Broken Object Level Authorization
 - CWE-639 – Authorization Bypass Through User-Controlled Key
 
-**Condition**
+-**Condition**
 The HTML route enforced ownership (HTTP 403), but the API route did not (HTTP 200). An authenticated patient could retrieve another patient's statements, including a confidential lab entry, by changing the chart identifier.
 
-**Root cause**
+-**Root cause**
 Authorization was enforced inconsistently. The API used the user-controlled identifier to fetch records without verifying ownership.
 
-**Risk**
+-**Risk**
 Unauthorized disclosure of health data, privacy violation, regulatory and compliance exposure, and loss of trust.
 
-**Recommendation**
+-**Recommendation**
 1. Enforce server-side object-level authorization on every API endpoint, verifying that the requested record belongs to the authenticated user.
 2. Use one shared authorization policy for HTML and API routes.
 3. Use deny-by-default access control.
