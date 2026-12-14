@@ -4,18 +4,37 @@ Source lab: [CTFA - Intro to Pentesting, Lab 7](https://ctfa.io/paths/ctfa-intro
 
 > Lab exercise on a fictional application, written as a mini audit for practice. Not a real engagement. Self-study. Sections 2 to 5 reflect the lab work. Sections 1 (rating), 6 and 7 were written after the lab as exercises; owners and dates are assumed.
 
-## 1. Risk assessment (written after testing)
+
+## 1. Risk assessment (prepared from the lab findings)
+
+**Risk statement**
+Because the statements API does not verify that the requested record belongs to the authenticated user, there is a risk that any logged-in patient could read another patient's medical records, resulting in unauthorized disclosure of health data, privacy and regulatory exposure, and loss of patient trust.
 
 - **Scope:** patient portal (HTML routes and API). **Asset:** patient medical records. **Property affected:** confidentiality.
-- **Threat:** an authenticated patient requests another patient's records.
-- **Vulnerability:** the statements API checks authentication but not ownership; identifiers are sequential.
-- **Existing controls:** login (effective), ownership check on the HTML route (effective), admin API restriction (effective).
+- **Existing controls:** login (effective), ownership check on the HTML route (effective), admin API restriction (effective). None of them covers the API statements route.
 - **Missing controls:** ownership check on the API route; monitoring and alerting for cross-account access.
-- **Likelihood: 5/5.** Any logged-in user can exploit it by changing one value, with no special tools and no detection.
-- **Impact: 5/5.** Health data, including confidential lab results; privacy and regulatory exposure.
-- **Inherent risk: 25 → High.** Rating method: Likelihood × Impact on a 5×5 scale, adapted from NIST SP 800-30 Rev. 1 and the OWASP Risk Rating Methodology. Thresholds (15-25 High, 8-14 Medium, 1-7 Low) are my own for these notes; a real engagement would use the organization's approved risk matrix.
-- **Treatment:** Treat (fix the control). **Risk owner (assumed):** application development manager.
-- **Residual risk (estimate, if the fix, tests and monitoring are implemented):** Likelihood 1 × Impact 5 = 5 → Low. If only the immediate fix is applied: Likelihood 2 × Impact 5 = 10 → Medium, because other routes may have the same weakness.
+
+**Rating method:** Likelihood × Impact on a 5×5 scale, adapted from NIST SP 800-30 Rev. 1 and the OWASP Risk Rating Methodology. Thresholds (15-25 High, 8-14 Medium, 1-7 Low) are my own for these notes; a real engagement would use the organization's approved risk matrix.
+
+| Stage | Likelihood | Impact | Score | Rating | Basis |
+|---|---|---|---|---|---|
+| **Inherent risk** (no controls assumed) | 5 | 5 | 25 | High | Any registered patient could exploit it; health data |
+| **Current risk** (with existing controls) | 5 | 5 | 25 | High | Existing controls do not cover the API route, so they do not reduce the risk |
+| **Target residual risk** (after treatment, not yet achieved) | 1 | 5 | 5 | Low | Ownership check, shared policy, tests and monitoring in place |
+
+**Rationale for the ratings**
+- *Likelihood 5:* any authenticated patient can exploit it (large population of potential actors); one changed value is enough, no special tools or skills; identifiers are sequential and easy to guess; no detection control was observed.
+- *Impact 5:* the data is health data, including confidential lab results; one request can expose a full record; privacy and regulatory exposure; loss of patient trust.
+- *Target Likelihood 1:* server-side ownership enforcement removes the exploit path; the remaining likelihood reflects the chance of an undiscovered similar route.
+- *Impact stays 5:* the sensitivity of the data does not change; treatment reduces likelihood, not impact.
+
+**Treatment:** Treat (fix the control).
+
+**Ownership (assumed)**
+- **Risk owner:** business owner of the patient portal (accountable for accepting or reducing the risk).
+- **Control owners:** development lead (authorization logic and tests); security operations (monitoring and alerting).
+
+
 
 ## 2. Control testing
 
