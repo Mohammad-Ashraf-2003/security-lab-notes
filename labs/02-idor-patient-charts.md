@@ -2,15 +2,20 @@
 
 Source lab: [CTFA - Intro to Pentesting, Lab 7](https://ctfa.io/paths/ctfa-intro-pentest/lab/7)
 
-> Lab exercise on a fictional application, written as a mini audit for practice. Not a real engagement. Self-study. Sections 1, 6 and 7 are written exercises that were not part of the lab.
+> Lab exercise on a fictional application, written as a mini audit for practice. Not a real engagement. Self-study. Sections 2 to 5 reflect the lab work. Sections 1 (rating), 6 and 7 were written after the lab as exercises; owners and dates are assumed.
 
-## 1. Risk assessment (written exercise, not part of the lab)
+## 1. Risk assessment (written after testing)
 
-- **Scope:** patient portal (HTML routes and API), access control over patient records.
-- **Risk statement:** an authenticated patient may be able to read another patient's medical records.
-- **Rating method:** Likelihood × Impact on a 5×5 scale, adapted from NIST SP 800-30 Rev. 1 and the OWASP Risk Rating Methodology. Thresholds (15-25 High, 8-14 Medium, 1-7 Low) are my own for these notes; a real engagement would use the organization's approved risk matrix.
-- **Initial assessment (before testing):** Likelihood 3, Impact 5 → 15 (High). The control was unknown and the data is health data.
-- **Updated after testing:** Likelihood 5 (any logged-in patient, one changed value, no special tools), Impact 5 (health data, confidential lab results) → **25 (High)**.
+- **Scope:** patient portal (HTML routes and API). **Asset:** patient medical records. **Property affected:** confidentiality.
+- **Threat:** an authenticated patient requests another patient's records.
+- **Vulnerability:** the statements API checks authentication but not ownership; identifiers are sequential.
+- **Existing controls:** login (effective), ownership check on the HTML route (effective), admin API restriction (effective).
+- **Missing controls:** ownership check on the API route; monitoring and alerting for cross-account access.
+- **Likelihood: 5/5.** Any logged-in user can exploit it by changing one value, with no special tools and no detection.
+- **Impact: 5/5.** Health data, including confidential lab results; privacy and regulatory exposure.
+- **Inherent risk: 25 → High.** Rating method: Likelihood × Impact on a 5×5 scale, adapted from NIST SP 800-30 Rev. 1 and the OWASP Risk Rating Methodology. Thresholds (15-25 High, 8-14 Medium, 1-7 Low) are my own for these notes; a real engagement would use the organization's approved risk matrix.
+- **Treatment:** Treat (fix the control). **Risk owner (assumed):** application development manager.
+- **Residual risk (estimate, if the fix, tests and monitoring are implemented):** Likelihood 1 × Impact 5 = 5 → Low. If only the immediate fix is applied: Likelihood 2 × Impact 5 = 10 → Medium, because other routes may have the same weakness.
 
 ## 2. Control testing
 
@@ -78,21 +83,40 @@ Unauthorized disclosure of health data, privacy violation, regulatory and compli
 
 > The lab did not include remediation. Owners and dates are assumed.
 
-| # | Action | Owner (assumed) | Priority | Target |
-|---|---|---|---|---|
-| 1 | Add an ownership check to the statements API | Development team | High | 14 days |
-| 2 | Move authorization into one shared policy used by all routes | Development lead | High | 30 days |
-| 3 | Add IDOR tests to the release pipeline | QA / Development | Medium | 60 days |
-| 4 | Add logging and alerting for cross-account access attempts | Security / Operations | Medium | 60 days |
+The immediate fix is in the statements handler: look up the requested account, compare its owner to the current user, and return HTTP 403 if they differ (the same check the HTML route already applies).
+
+| # | Action | Owner (assumed) | Priority | Target | Closure evidence |
+|---|---|---|---|---|---|
+| 1 | Add an ownership check to the statements API | Development team | High | 14 days | Cross-account request returns 403 |
+| 2 | Move authorization into one shared policy used by all routes | Development lead | High | 30 days | Code review reference |
+| 3 | Review other API routes that return patient data for the same weakness | Development / Security | High | 30 days | Route list with test results |
+| 4 | Add automated IDOR tests to the release pipeline | QA / Development | Medium | 60 days | Passing test results |
+| 5 | Add logging and alerting for cross-account access attempts | Security / Operations | Medium | 60 days | Sample log entry and alert |
+| 6 | Adopt deny-by-default for new routes | Architecture / Security | Medium | 90 days | Approved standard or checklist |
 
 ## 7. Follow-up (written exercise, not part of the lab)
 
-> The lab did not include a follow-up. This describes how closure would be verified.
+> The lab did not include a follow-up. This describes how closure would be verified. Status: Open (not remediated; lab exercise).
 
-- **Re-test:** the same request for another patient's chart must return HTTP 403 on the API.
-- **Closure evidence:** code change reference, automated test result, sample log entries showing blocked attempts.
-- **Review of other endpoints:** confirm other record-returning routes apply the same check.
-- **Status:** Open (not remediated; lab exercise)
+| # | Corrective action | Status | Verification |
+|---|---|---|---|
+| 1 | Ownership check on the statements API | Open | Repeat the cross-account request with the same session |
+| 2 | Shared authorization policy | Open | Code review |
+| 3 | Review of other API routes | Open | Test each route returning patient data |
+| 4 | Automated IDOR tests | Open | Run the test suite |
+| 5 | Logging and alerting | Open | Trigger a blocked attempt and check logs |
+| 6 | Deny-by-default standard | Open | Review against the standard |
+
+**Re-test criteria**
+
+| Test | Result before | Required result after |
+|---|---|---|
+| API statements for own chart | 200 | 200 (legitimate access must still work) |
+| API statements for another patient's chart | **200** | **403** |
+| HTML route for another patient's chart | 403 | 403 |
+| Admin API as a patient | 403 | 403 |
+
+**Closure rule:** an action is closed only when the re-test and the automated tests pass, no other route shows the same weakness, and the evidence is documented. Otherwise it stays Open or In progress. After closure, re-test after significant API changes and review blocked-access logs periodically.
 
 ## What I learned
 
