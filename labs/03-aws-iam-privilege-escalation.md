@@ -1,6 +1,6 @@
 # Lab 03: AWS IAM Privilege Escalation, Attack and Detect (CTFA, Aurora Retail)
 
-Source lab: CTFA, Cloud Security: AWS and Azure, Module 1, Lab 1.
+Source lab:https://ctfa.io/paths/cloud-security-aws-and-azure/lab/1.
 
 > Lab exercise on a fictional AWS environment (a simulated AWS control plane over HTTP), written as a mini audit for practice. Not a real AWS engagement. Self-study. Sections 2 to 5 are based on the lab scenario. Sections 1, 6 and 7 (risk assessment, remediation plan, follow-up) were prepared by me from the lab findings; owners and dates are assumed and nothing was remediated.
 
