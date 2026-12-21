@@ -1,6 +1,6 @@
 # Lab 05: Over-Privileged Tool Calls in an AI Accounting Agent (CTFA, LedgerLeaf)
 
-Source lab: CTFA, AI and LLM Security: Agents and Tools.
+Source lab: [CTFA, AI and LLM Security: Agents and Tools](https://ctfa.io/paths/ai-and-llm-security/lab/3)
 
 > Lab exercise on a fictional accounting software environment (a simulated AI agent API over HTTP), written as a mini audit for practice. Not a real enterprise engagement. Self-study. Sections 1, 6 and 7 (risk assessment, remediation plan, follow-up) were prepared by me from the lab findings; owners and dates are assumed and nothing was remediated beyond the hardened endpoint that the lab already provides. Hostnames, endpoint paths, document identifiers, request payloads, response fields, credentials and the flag are intentionally omitted.
 
