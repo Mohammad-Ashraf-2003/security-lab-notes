@@ -1,6 +1,6 @@
 # Lab 04: AWS CloudTrail Investigation, Access-Key Compromise (CTFA, Aurora Retail)
 
-Source lab: [CTFA, Cloud Security: AWS and Azure](https://ctfa.io/paths/cloud-security-aws-and-azure/)
+Source lab: [CTFA, Cloud Security: AWS and Azure](https://ctfa.io/paths/cloud-security-aws-and-azure/lab/4)
 
 > Lab exercise on a fictional AWS environment (a simulated AWS control plane over HTTP), written as a mini audit for practice. Not a real AWS engagement. Self-study. Sections 1, 6 and 7 (risk assessment, remediation plan, follow-up) were prepared by me from the lab findings; owners and dates are assumed and nothing was remediated. Identities, IP addresses, timestamps, resource names, detection settings and the flag are intentionally omitted.
 
