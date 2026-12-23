@@ -1,6 +1,6 @@
 # Lab 06: AI Agent Data Exfiltration via an Unrestricted Send Tool (CTFA, LedgerLeaf)
 
-Source lab: CTFA, AI and LLM Security: Agents and Tools.
+Source lab: [CTFA, AI and LLM Security: Agents and Tools](https://ctfa.io/paths/ai-and-llm-security/lab/4)
 
 > Lab exercise on a fictional accounting software environment (a simulated AI agent API and a simulated mail service over HTTP), written as a mini audit for practice. Not a real enterprise engagement. Self-study. Sections 1, 6 and 7 (risk assessment, remediation plan, follow-up) were prepared by me from the lab findings; owners and dates are assumed and nothing was remediated beyond the hardened version that the lab already provides. Hostnames, endpoint paths, record identifiers, email addresses, request payloads, response fields, credentials and the flag are intentionally omitted.
 
